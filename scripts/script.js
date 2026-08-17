@@ -18,10 +18,8 @@ function addNote() {
     const inputTitle = document.getElementById('inputTitle');
     const noteInput = document.getElementById('noteInput');
     const message = document.getElementById('message');
-
     const title = inputTitle.value.trim();
     const noteText = noteInput.value.trim();
-
     if(title === "" && noteText === ""){
         message.innerHTML += createTitleText();
         return;
@@ -32,13 +30,9 @@ function addNote() {
         message.innerHTML += createText();
         return;
     }
-
     const newNote = {title: title, note: noteText};
-
     notes.push(newNote);
-
     saveRender();
-
     inputTitle.value = "";
     noteInput.value = "";
 }
@@ -60,7 +54,6 @@ function conformDelete() {
         notes.splice(deleteIndex, 1);
         saveRender();
     }
-
     messageRef.innerHTML = "";
     deleteIndex = null;
 }
